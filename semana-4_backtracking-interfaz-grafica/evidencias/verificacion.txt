@@ -1,0 +1,47 @@
+PROBLEMA 1 - Sudoku
+  [OK   ] 9x9 Fácil: solución válida y respeta las pistas (135 retrocesos)
+  [OK   ] 9x9 Fácil: versión animada = versión directa
+  [OK   ] 9x9 Medio: solución válida y respeta las pistas (554 retrocesos)
+  [OK   ] 9x9 Medio: versión animada = versión directa
+  [OK   ] 9x9 Difícil: solución válida y respeta las pistas (4157 retrocesos)
+  [OK   ] 9x9 Difícil: versión animada = versión directa
+  [OK   ] 6x6 Fácil: solución válida y respeta las pistas (22 retrocesos)
+  [OK   ] 6x6 Fácil: versión animada = versión directa
+  [OK   ] 6x6 Medio: solución válida y respeta las pistas (85 retrocesos)
+  [OK   ] 6x6 Medio: versión animada = versión directa
+  [OK   ] 6x6 Difícil: solución válida y respeta las pistas (232 retrocesos)
+  [OK   ] 6x6 Difícil: versión animada = versión directa
+  [OK   ] 6x6 contradictorio: el algoritmo informa que no hay solución
+
+PROBLEMA 2 - N-Reinas
+  [OK   ] N=4: 2 soluciones distintas y válidas (esperado 2)
+  [OK   ] N=4: estadísticas por nivel consistentes (17 explorados, 44 podados)
+  [OK   ] N=5: 10 soluciones distintas y válidas (esperado 10)
+  [OK   ] N=5: estadísticas por nivel consistentes (54 explorados, 167 podados)
+  [OK   ] N=6: 4 soluciones distintas y válidas (esperado 4)
+  [OK   ] N=6: estadísticas por nivel consistentes (153 explorados, 742 podados)
+  [OK   ] N=7: 40 soluciones distintas y válidas (esperado 40)
+  [OK   ] N=7: estadísticas por nivel consistentes (552 explorados, 3033 podados)
+  [OK   ] N=8: 92 soluciones distintas y válidas (esperado 92)
+  [OK   ] N=8: estadísticas por nivel consistentes (2057 explorados, 13664 podados)
+  [OK   ] N=9: 352 soluciones distintas y válidas (esperado 352)
+  [OK   ] N=9: estadísticas por nivel consistentes (8394 explorados, 63985 podados)
+  [OK   ] N=10: 724 soluciones distintas y válidas (esperado 724)
+  [OK   ] N=10: estadísticas por nivel consistentes (35539 explorados, 312612 podados)
+
+PROBLEMA 3 - Laberinto
+  [OK   ] Ejemplo: 72 caminos distintos y válidos (sin repetir celdas)
+  [OK   ] Aleatorio 2: 44 caminos distintos y válidos (sin repetir celdas)
+  [OK   ] Aleatorio 3: 80 caminos distintos y válidos (sin repetir celdas)
+  [OK   ] Aleatorio 4: 88 caminos distintos y válidos (sin repetir celdas)
+  [OK   ] Laberinto perfecto: exactamente 1 camino
+  [OK   ] Muro que corta el laberinto: 0 caminos
+
+PROBLEMA 4 - Coloreado de grafos
+  [OK   ] Mapa de Sudamérica (13 países): χ = 4 (esperado 4), coloreo válido y sin solución con 3 colores
+  [OK   ] Grafo de Petersen: χ = 3 (esperado 3), coloreo válido y sin solución con 2 colores
+  [OK   ] Rueda W5 (ciclo impar + centro): χ = 4 (esperado 4), coloreo válido y sin solución con 3 colores
+  [OK   ] Ciclo C6 (par): χ = 2 (esperado 2), coloreo válido y sin solución con 1 colores
+  [OK   ] Completo K5: χ = 5 (esperado 5), coloreo válido y sin solución con 4 colores
+
+RESUMEN: todas las pruebas pasaron

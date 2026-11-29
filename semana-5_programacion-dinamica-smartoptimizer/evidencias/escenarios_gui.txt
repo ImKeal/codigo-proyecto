@@ -1,0 +1,11 @@
+01_inicio: 
+02_caso1_enunciado: ✔ Solución calculada con Programación Dinámica.
+03_caso1_otros_costos: ✔ Solución calculada con Programación Dinámica.
+04_caso1_sin_ruta: ✔ Solución calculada con Programación Dinámica.
+05_caso1_validacion: ⚠ El campo «Destino» debe ser un número entero (se ingresó «diez»).
+06_caso2_enunciado: ✔ Solución calculada con Programación Dinámica.
+07_caso2_n12_saltos12: ✔ Solución calculada con Programación Dinámica.
+08_caso2_validacion: ⚠ Marque al menos un salto permitido.
+09_caso3_enunciado: ✔ Solución calculada con Programación Dinámica.
+10_caso3_modificado: ✔ Solución calculada con Programación Dinámica.
+11_caso3_validacion: ⚠ El campo «Beneficio» debe ser mayor o igual a 0.

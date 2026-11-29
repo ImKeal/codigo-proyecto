@@ -1,0 +1,49 @@
+========================================================================
+SMARTOPTIMIZER S.A.C. - Programación Dinámica (ejecución en consola)
+========================================================================
+
+CASUÍSTICA 01 - Costo mínimo de desplazamiento
+Inicio: 0   Destino: 10   Movimientos: 1 pos -> S/ 10, 2 pos -> S/ 18, 3 pos -> S/ 25
+Posición |    dp[i] | Desde | Movimiento
+       0 |     S/ 0 |     - | -
+       1 |    S/ 10 |     0 | +1
+       2 |    S/ 18 |     0 | +2
+       3 |    S/ 25 |     0 | +3
+       4 |    S/ 35 |     3 | +1
+       5 |    S/ 43 |     3 | +2
+       6 |    S/ 50 |     3 | +3
+       7 |    S/ 60 |     6 | +1
+       8 |    S/ 68 |     6 | +2
+       9 |    S/ 75 |     6 | +3
+      10 |    S/ 85 |     9 | +1
+Costo mínimo: S/ 85
+Ruta óptima:  0 -> 3 -> 6 -> 9 -> 10   (saltos [3, 3, 3, 1])
+Rutas distintas con el mismo costo mínimo: 4
+
+CASUÍSTICA 02 - Formas de llegar al nivel de certificación
+Niveles: 8   Saltos permitidos: [1, 2, 3]
+Relación de recurrencia: f(n) = f(n - 1) + f(n - 2) + f(n - 3)
+  f(0) = 1  (caso base)
+  f(1) = f(0) = 1 = 1
+  f(2) = f(1) + f(0) = 1 + 1 = 2
+  f(3) = f(2) + f(1) + f(0) = 2 + 1 + 1 = 4
+  f(4) = f(3) + f(2) + f(1) = 4 + 2 + 1 = 7
+  f(5) = f(4) + f(3) + f(2) = 7 + 4 + 2 = 13
+  f(6) = f(5) + f(4) + f(3) = 13 + 7 + 4 = 24
+  f(7) = f(6) + f(5) + f(4) = 24 + 13 + 7 = 44
+  f(8) = f(7) + f(6) + f(5) = 44 + 24 + 13 = 81
+Número de formas posibles: 81
+
+CASUÍSTICA 03 - Selección óptima de proyectos
+ i | Proy. |    Benef. |    Omitir |     Tomar |     dp[i] | Decisión
+ 1 | P1    |  S/ 4,000 |      S/ 0 |  S/ 4,000 |  S/ 4,000 | Tomar
+ 2 | P2    |  S/ 2,500 |  S/ 4,000 |  S/ 2,500 |  S/ 4,000 | Omitir
+ 3 | P3    |  S/ 5,000 |  S/ 4,000 |  S/ 9,000 |  S/ 9,000 | Tomar
+ 4 | P4    |  S/ 3,500 |  S/ 9,000 |  S/ 7,500 |  S/ 9,000 | Omitir
+ 5 | P5    |  S/ 6,000 |  S/ 9,000 | S/ 15,000 | S/ 15,000 | Tomar
+ 6 | P6    |  S/ 4,500 | S/ 15,000 | S/ 13,500 | S/ 15,000 | Omitir
+ 7 | P7    |  S/ 7,000 | S/ 15,000 | S/ 22,000 | S/ 22,000 | Tomar
+ 8 | P8    |  S/ 3,000 | S/ 22,000 | S/ 18,000 | S/ 22,000 | Omitir
+Beneficio máximo: S/ 22,000
+Seleccionados: P1 (S/ 4,000), P3 (S/ 5,000), P5 (S/ 6,000), P7 (S/ 7,000)
+Descartados:   P2 (S/ 2,500), P4 (S/ 3,500), P6 (S/ 4,500), P8 (S/ 3,000)

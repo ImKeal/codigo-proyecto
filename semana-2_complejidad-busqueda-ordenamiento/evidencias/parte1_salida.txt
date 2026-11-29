@@ -1,0 +1,738 @@
+==============================================================================
+ PARTE 1 - ANÁLISIS MATEMÁTICO DE LA COMPLEJIDAD ALGORÍTMICA
+ 10 casos: enunciado, T(n), simplificación, casos, cotas y crecimiento
+==============================================================================
+
+==============================================================================
+ CASO 1 - Estructura secuencial: área de un triángulo (Herón)
+==============================================================================
+
+▶ Enunciado del problema
+   Dados los tres lados a, b y c de un triángulo, calcular su área con la
+   fórmula de Herón: primero el semiperímetro s = (a + b + c) / 2 y luego área
+   = √(s·(s − a)·(s − b)·(s − c)). El programa no tiene decisiones ni bucles:
+   es una secuencia fija de instrucciones.
+
+▶ Pseudocódigo
+   │ FUNCIÓN area_triangulo(a, b, c)
+   │     s    ← (a + b + c) / 2
+   │     area ← RAIZ(s · (s − a) · (s − b) · (s − c))
+   │     RETORNAR area
+
+▶ Operación básica dominante y función de costo
+   Operación básica: la operación aritmética (+, −, ×, /, √). Ninguna se
+   repite, todas se ejecutan una sola vez.
+   T = 3 (dos sumas y una división para s) + 7 (tres restas, tres productos y
+   una raíz) = 10 operaciones. No existe un tamaño n que cambie el número de
+   instrucciones: T(n) = 10.
+
+▶ Reglas de simplificación (paso a paso)
+   Paso 1: Regla de la suma (instrucciones en secuencia): T = T(línea de s) +
+           T(línea del área) = 3 + 7.
+   Paso 2: La suma de constantes es una constante: T = 10 = 10·1.
+   Paso 3: Descartar la constante multiplicativa 10: T ∈ Θ(1).
+
+▶ Mejor, promedio y peor caso (medido)
+     Lados (a, b, c) |      Área | Operaciones
+   ------------------+-----------+------------
+           (3, 4, 5) |      6,00 |          10
+           (5, 5, 5) |     10,83 |          10
+   (7.5, 10.2, 12.9) |     38,22 |          10
+     (300, 400, 500) | 60 000,00 |          10
+   Mejor = Promedio = Peor = 10 operaciones para cualquier triángulo, por eso
+   los tres casos son Θ(1).
+
+▶ Cotas asintóticas O, Ω y Θ
+   Se buscan c₁, c₂ > 0 y n₀ tales que c₁·1 ≤ T(n) ≤ c₂·1 para todo n ≥ n₀.
+   Con c₁ = c₂ = 10 y n₀ = 1 se cumple con igualdad porque T(n) = 10 siempre.
+   • O(1): T(n) ≤ 10·1 (cota superior).
+   • Ω(1): T(n) ≥ 10·1 (cota inferior).
+   • Θ(1): se cumplen ambas a la vez.
+
+▶ ¿Cómo cambia el costo al crecer la entrada?
+   Lados (duplicando) | Operaciones
+   -------------------+------------
+            (3, 4, 5) |          10
+           (6, 8, 10) |          10
+         (12, 16, 20) |          10
+         (24, 32, 40) |          10
+   Aunque los lados se dupliquen una y otra vez, el costo sigue en 10:
+   T(2n)/T(n) = 1. El costo no crece.
+
+==============================================================================
+ CASO 2 - Estructura condicional: clasificar una nota vigesimal
+==============================================================================
+
+▶ Enunciado del problema
+   Leer una nota entera de 0 a 20 y clasificarla como Excelente (≥ 18), Bueno
+   (≥ 14), Aprobado (≥ 11) o Desaprobado (< 11) usando una cadena de
+   condicionales if / elif. Una nota negativa se reporta como inválida.
+
+▶ Pseudocódigo
+   │ FUNCIÓN clasificar(nota)
+   │     SI nota ≥ 18 ENTONCES RETORNAR "Excelente"
+   │     SINO SI nota ≥ 14 ENTONCES RETORNAR "Bueno"
+   │     SINO SI nota ≥ 11 ENTONCES RETORNAR "Aprobado"
+   │     SINO SI nota ≥ 0  ENTONCES RETORNAR "Desaprobado"
+   │     SINO RETORNAR "Inválida"
+
+▶ Operación básica dominante y función de costo
+   Operación básica: la comparación de la nota con un umbral. El número de
+   comparaciones depende de en qué rama termina la nota: T ∈ {1, 2, 3, 4}.
+
+▶ Reglas de simplificación (paso a paso)
+   Paso 1: Regla del condicional: T(si-sino) = T(condición) + máx(T(rama SÍ),
+           T(rama NO)).
+   Paso 2: Cada rama SÍ solo retorna (costo constante); la rama NO contiene el
+           siguiente condicional, así que el peor caso suma 4 comparaciones +
+           1 retorno = 5 pasos.
+   Paso 3: Todos los términos son constantes y la suma de constantes es
+           constante: T ≤ 5.
+   Paso 4: Descartar la constante: T ∈ Θ(1) en los tres casos.
+
+▶ Mejor, promedio y peor caso (medido con las 21 notas de 0 a 20)
+     Notas |   Categoría | Cantidad | Comparaciones | Aporte
+   --------+-------------+----------+---------------+-------
+   18 a 20 |   Excelente |        3 |             1 |      3
+   14 a 17 |       Bueno |        4 |             2 |      8
+   11 a 13 |    Aprobado |        3 |             3 |      9
+    0 a 10 | Desaprobado |       11 |             4 |     44
+   Mejor caso: 1 comparación (nota ≥ 18). Peor caso: 4 comparaciones (nota <
+   11). Caso promedio con notas uniformes: 64/21 = 3,05 comparaciones.
+
+▶ Cotas asintóticas O, Ω y Θ
+   Para cualquier nota: 1 ≤ T ≤ 4. Con c₁ = 1, c₂ = 4 y n₀ = 1 se cumple c₁·1
+   ≤ T ≤ c₂·1, por lo tanto T ∈ O(1), T ∈ Ω(1) y T ∈ Θ(1). El número de
+   comparaciones cambia según la nota, pero siempre queda acotado por
+   constantes.
+   Comprobación con las notas −5 a 20: mínimo = 1, máximo = 4 comparaciones.
+
+▶ ¿Cómo cambia el costo al crecer la entrada?
+   Una sola nota no tiene tamaño n: su costo no crece. Si se clasifica un
+   grupo de m notas, el costo es m veces el de una nota:
+   m notas | Comparaciones | Por nota
+   --------+---------------+---------
+       100 |           283 |     2,83
+       200 |           640 |     3,20
+       400 |         1 201 |     3,00
+       800 |         2 419 |     3,02
+   Al duplicar m se duplica el total (crecimiento lineal en m), pero el costo
+   por nota se queda en ≈ 3, que es lo que dice Θ(1).
+
+==============================================================================
+ CASO 3 - Bucle simple: suma de los elementos de una lista
+==============================================================================
+
+▶ Enunciado del problema
+   Dada una lista de n números, obtener la suma de todos sus elementos
+   recorriéndola una sola vez.
+
+▶ Pseudocódigo
+   │ FUNCIÓN suma(lista[1..n])
+   │     total ← 0
+   │     PARA cada x EN lista HACER
+   │         total ← total + x
+   │     RETORNAR total
+
+▶ Operación básica dominante y función de costo
+   Operación básica: la suma total ← total + x, dentro del bucle.
+   Modelo completo: T(n) = 1 (total ← 0) + n·(1 asignación de x + 1 suma) + 1
+   (retorno) = 2n + 2. Contando solo la operación básica: T(n) = n.
+
+▶ Reglas de simplificación (paso a paso)
+   Paso 1: Regla del producto (bucle): n iteraciones × costo del cuerpo 2 =
+           2n.
+   Paso 2: Regla de la suma: T(n) = 1 + 2n + 1 = 2n + 2.
+   Paso 3: Descartar el término de menor orden (+2): T(n) ≈ 2n.
+   Paso 4: Descartar la constante multiplicativa 2: T(n) ∈ Θ(n).
+
+▶ Mejor, promedio y peor caso (medido con n = 1 000)
+         Lista |    Suma | Operaciones
+   ------------+---------+------------
+    Ascendente | 499 500 |       1 000
+   Descendente | 500 500 |       1 000
+     Aleatoria |     178 |       1 000
+   Todos ceros |       0 |       1 000
+   Mejor = Promedio = Peor = n: el bucle siempre recorre la lista completa, el
+   contenido no cambia el número de vueltas.
+
+▶ Cotas asintóticas O, Ω y Θ
+   Modelo completo: 2n ≤ 2n + 2 ≤ 4n para n ≥ 1, es decir, O(n) con c₂ = 4 y
+   Ω(n) con c₁ = 2. Con la operación básica se cumple exactamente T(n) = n:
+        n |      c₁·n | T(n) medido |      c₂·n | ¿cumple?
+   -------+-----------+-------------+-----------+---------
+        1 |      1,00 |           1 |      1,00 |       sí
+       10 |     10,00 |          10 |     10,00 |       sí
+      100 |    100,00 |         100 |    100,00 |       sí
+    1 000 |  1 000,00 |       1 000 |  1 000,00 |       sí
+   10 000 | 10 000,00 |      10 000 | 10 000,00 |       sí
+   Verificación (c₁ = 1, c₂ = 1, n₀ = 1): c₁·n ≤ T(n) ≤ c₂·n se cumple en
+   todas las filas.
+   Conclusión: T(n) ∈ O(n), T(n) ∈ Ω(n) y por lo tanto T(n) ∈ Θ(n).
+
+▶ ¿Cómo cambia el costo al duplicar n?
+       n |  T(n) |  T(2n) | T(2n)/T(n) medido | Teórico
+   ------+-------+--------+-------------------+--------
+   1 000 | 1 000 |  2 000 |              2,00 |       2
+   2 000 | 2 000 |  4 000 |              2,00 |       2
+   4 000 | 4 000 |  8 000 |              2,00 |       2
+   8 000 | 8 000 | 16 000 |              2,00 |       2
+   Crecimiento lineal: al duplicar n el costo se duplica exactamente.
+
+==============================================================================
+ CASO 4 - Bucle con paso multiplicativo: número de bits de n
+==============================================================================
+
+▶ Enunciado del problema
+   Calcular cuántos dígitos binarios (bits) tiene un entero positivo n,
+   dividiéndolo sucesivamente entre 2 hasta que valga 0.
+
+▶ Pseudocódigo
+   │ FUNCIÓN contar_bits(n)
+   │     bits ← 0
+   │     MIENTRAS n > 0 HACER
+   │         n    ← n DIV 2
+   │         bits ← bits + 1
+   │     RETORNAR bits
+
+▶ Operación básica dominante y función de costo
+   Operación básica: la división entera n ← n DIV 2.
+   Después de k vueltas el valor es ⌊n / 2ᵏ⌋. El bucle termina cuando n / 2ᵏ <
+   1, es decir, cuando k > log₂ n. Por lo tanto T(n) = ⌊log₂ n⌋ + 1.
+
+▶ Reglas de simplificación (paso a paso)
+   Paso 1: Número de iteraciones: el menor k con 2ᵏ > n → k = ⌊log₂ n⌋ + 1.
+   Paso 2: Regla del producto: (⌊log₂ n⌋ + 1) iteraciones × 1 división = ⌊log₂
+           n⌋ + 1.
+   Paso 3: Descartar el piso ⌊ ⌋ (difiere en menos de 1) y el término menor
+           +1: T(n) ≈ log₂ n.
+   Paso 4: La base no importa: log₂ n = log₁₀ n / log₁₀ 2 (constante) → T(n) ∈
+           Θ(log n).
+
+▶ Mejor, promedio y peor caso (medido)
+                Entrada |     n | Divisiones
+   ---------------------+-------+-----------
+      mínimo de 11 bits | 1 024 |         11
+   aleatorio de 11 bits | 1 266 |         11
+      máximo de 11 bits | 2 047 |         11
+   El número de vueltas depende solo de cuántos bits tiene n, no de su patrón
+   de unos y ceros: Mejor = Promedio = Peor = ⌊log₂ n⌋ + 1.
+
+▶ Cotas asintóticas O, Ω y Θ
+   Para n ≥ 2: log₂ n ≤ ⌊log₂ n⌋ + 1 ≤ 2·log₂ n, entonces c₁ = 1, c₂ = 2, n₀ =
+   2.
+                   n | c₁·log₂n | T(n) medido | c₂·log₂n | ¿cumple?
+   ------------------+----------+-------------+----------+---------
+                   2 |     1,00 |           2 |     2,00 |       sí
+                  10 |     3,32 |           4 |     6,64 |       sí
+               1 000 |     9,97 |          10 |    19,93 |       sí
+           1 000 000 |    19,93 |          20 |    39,86 |       sí
+       1 000 000 000 |    29,90 |          30 |    59,79 |       sí
+   1 000 000 000 000 |    39,86 |          40 |    79,73 |       sí
+   Verificación (c₁ = 1, c₂ = 2, n₀ = 2): c₁·log₂n ≤ T(n) ≤ c₂·log₂n se cumple
+   en todas las filas.
+   Conclusión: T(n) ∈ O(log n), Ω(log n) y Θ(log n).
+
+▶ ¿Cómo cambia el costo al duplicar n?
+                   n | T(n) | T(2n) | Diferencia | T(2n)/T(n)
+   ------------------+------+-------+------------+-----------
+               1 000 |   10 |    11 |          1 |       1,10
+           1 000 000 |   20 |    21 |          1 |       1,05
+       1 000 000 000 |   30 |    31 |          1 |       1,03
+   1 000 000 000 000 |   40 |    41 |          1 |       1,02
+   Duplicar n solo agrega UNA vuelta: T(2n) = T(n) + 1, y la razón tiende a 1.
+   Al pasar de n = 10⁶ a n = 10⁹ (1000 veces más) se pasa de 20 a 30
+   divisiones.
+
+==============================================================================
+ CASO 5 - Función: verificar si un número es primo (división de prueba)
+==============================================================================
+
+▶ Enunciado del problema
+   Implementar una función es_primo(n) que descarte los pares y luego pruebe
+   divisores impares d = 3, 5, 7, … mientras d² ≤ n. Si alguno divide a n, el
+   número es compuesto; si ninguno lo divide, es primo.
+
+▶ Pseudocódigo
+   │ FUNCIÓN es_primo(n)
+   │     SI n < 2 ENTONCES RETORNAR FALSO
+   │     SI n < 4 ENTONCES RETORNAR VERDADERO
+   │     SI n MOD 2 = 0 ENTONCES RETORNAR FALSO
+   │     d ← 3
+   │     MIENTRAS d · d ≤ n HACER
+   │         SI n MOD d = 0 ENTONCES RETORNAR FALSO
+   │         d ← d + 2
+   │     RETORNAR VERDADERO
+
+▶ Operación básica dominante y función de costo
+   Operación básica: la operación módulo n MOD d.
+   Mejor caso (n par): T = 1. Peor caso (n primo): se prueban todos los
+   impares de 3 a ⌊√n⌋, T_peor(n) = 1 + ⌊(⌊√n⌋ − 1) / 2⌋ ≈ ½·√n.
+
+▶ Reglas de simplificación (paso a paso)
+   Paso 1: Regla de la llamada a función: el costo de llamar a es_primo es el
+           costo de su cuerpo.
+   Paso 2: Regla de la suma: T = (comparaciones iniciales, constantes) +
+           (módulo de 2) + (bucle).
+   Paso 3: Regla del producto en el bucle (peor caso): (√n − 1)/2 vueltas × 1
+           módulo.
+   Paso 4: T_peor(n) = 1 + (√n − 1)/2 = ½·√n + ½ → descartar el término menor
+           ½.
+   Paso 5: Descartar la constante ½: T_peor(n) ∈ Θ(√n). Mejor caso: T = 1 ∈
+           Θ(1).
+
+▶ Mejor, promedio y peor caso (medido para n ≈ 10⁶)
+             Caso |                     n | Módulos | √n/2
+   ---------------+-----------------------+---------+-----
+    Mejor (n par) |             1 000 000 |       1 |  500
+         Promedio | 1 000 000 … 1 009 999 |   49,29 |  500
+   Peor (n primo) |               999 983 |     500 |  499
+   Promedio medido sobre 10 000 números consecutivos: 49,29 módulos. Solo 753
+   de ellos son primos (7,5 %), pero aportan 76,6 % de todos los módulos: los
+   compuestos casi siempre tienen un divisor pequeño y terminan pronto.
+
+▶ Cotas asintóticas O, Ω y Θ
+   Peor caso (n primo): ¼·√n ≤ T_peor(n) ≤ 1·√n para n ≥ 9, entonces c₁ = ¼,
+   c₂ = 1, n₀ = 9:
+               n |    c₁·√n | T(n) medido |     c₂·√n | ¿cumple?
+   --------------+----------+-------------+-----------+---------
+              11 |     0,83 |           2 |      3,32 |       sí
+             101 |     2,51 |           5 |     10,05 |       sí
+           1 009 |     7,94 |          16 |     31,76 |       sí
+          10 007 |    25,01 |          50 |    100,03 |       sí
+         999 983 |   250,00 |         500 |    999,99 |       sí
+   1 000 000 007 | 7 905,69 |      15 811 | 31 622,78 |       sí
+   Verificación (c₁ = 0,25, c₂ = 1, n₀ = 9): c₁·√n ≤ T(n) ≤ c₂·√n se cumple en
+   todas las filas.
+   • O(√n): ninguna entrada supera T_peor, así que todo el algoritmo es O(√n).
+   • Ω(1): el mejor caso (n par) hace 1 módulo, así que en general solo se
+   garantiza Ω(1).
+   • Θ: no existe una Θ única para todas las entradas (mejor y peor tienen
+   distinto orden). Por caso: mejor Θ(1), peor Θ(√n).
+
+▶ ¿Cómo cambia el costo al duplicar n? (peor caso: n primo)
+   Primo cercano a n | Módulos | Razón vs. anterior | Teórico √2
+   ------------------+---------+--------------------+-----------
+           1 000 003 |     500 |                  — |       1,41
+           2 000 003 |     707 |               1,41 |       1,41
+           4 000 037 |   1 000 |               1,41 |       1,41
+           8 000 009 |   1 414 |               1,41 |       1,41
+          16 000 057 |   2 000 |               1,41 |       1,41
+   Al duplicar n el peor caso se multiplica por ≈ √2 ≈ 1,41, y si n se
+   multiplica por 100 el costo solo se multiplica por 10. Ojo: si el tamaño se
+   mide en dígitos, √n = 10^(dígitos/2), es exponencial en la cantidad de
+   dígitos.
+
+==============================================================================
+ CASO 6 - Bucle dependiente de la variable: j se duplica hasta i
+==============================================================================
+
+▶ Enunciado del problema
+   Para cada i desde 1 hasta n, partir de j = 1 y duplicar j mientras j ≤ i.
+   El número de vueltas del bucle interno depende del valor de i del bucle
+   externo, así que no se puede multiplicar directamente.
+
+▶ Pseudocódigo
+   │ PROCEDIMIENTO dependiente(n)
+   │     PARA i ← 1 HASTA n HACER
+   │         j ← 1
+   │         MIENTRAS j ≤ i HACER
+   │             j ← j · 2
+
+▶ Operación básica dominante y función de costo
+   Operación básica: la duplicación j ← j · 2 del bucle interno.
+   Para un i fijo el bucle interno da ⌊log₂ i⌋ + 1 vueltas, entonces T(n) =
+   Σ_{i=1..n} (⌊log₂ i⌋ + 1) ≈ log₂(n!) + n.
+
+▶ Reglas de simplificación (paso a paso)
+   Paso 1: El bucle interno depende de i: se usa una sumatoria, no la regla
+           del producto.
+   Paso 2: Cota superior: cada término ≤ log₂ n + 1 → T(n) ≤ n·log₂ n + n.
+   Paso 3: Descartar el término menor n (n crece más lento que n·log n): T(n)
+           ∈ O(n log n).
+   Paso 4: Cota inferior: la mitad de los términos (i ≥ n/2) vale al menos
+           log₂(n/2) → T(n) ≥ (n/2)·(log₂ n − 1) = ½·n·log₂ n − ½·n.
+   Paso 5: Descartar el término menor −½n y la constante ½: T(n) ∈ Ω(n log n).
+   Paso 6: Como coinciden las dos cotas: T(n) ∈ Θ(n log n).
+
+▶ Mejor, promedio y peor caso
+   La única entrada es n: no hay datos cuyo contenido cambie el recorrido.
+   Mejor = Promedio = Peor = Σ(⌊log₂ i⌋ + 1).
+        n | T(n) medido | Σ(⌊log₂i⌋+1) |    n·log₂n
+   -------+-------------+--------------+-----------
+       10 |          29 |           29 |      33,22
+      100 |         580 |          580 |     664,39
+    1 000 |       8 987 |        8 987 |   9 965,78
+   10 000 |     123 631 |      123 631 | 132 877,12
+
+▶ Cotas asintóticas O, Ω y Θ
+   Para n ≥ 2: ½·n·log₂ n ≤ T(n) ≤ 2·n·log₂ n, entonces c₁ = ½, c₂ = 2, n₀ =
+   2.
+        n | c₁·n·log₂n | T(n) medido | c₂·n·log₂n | ¿cumple?
+   -------+------------+-------------+------------+---------
+        2 |       1,00 |           3 |       4,00 |       sí
+       10 |      16,61 |          29 |      66,44 |       sí
+      100 |     332,19 |         580 |   1 328,77 |       sí
+    1 000 |   4 982,89 |       8 987 |  19 931,57 |       sí
+   10 000 |  66 438,56 |     123 631 | 265 754,25 |       sí
+   Verificación (c₁ = 0,50, c₂ = 2, n₀ = 2): c₁·n·log₂n ≤ T(n) ≤ c₂·n·log₂n se
+   cumple en todas las filas.
+   Conclusión: T(n) ∈ O(n log n), Ω(n log n) y Θ(n log n).
+
+▶ ¿Cómo cambia el costo al duplicar n?
+       n |   T(n) |   T(2n) | T(2n)/T(n) medido | Teórico 2·log(2n)/log n
+   ------+--------+---------+-------------------+------------------------
+   1 000 |  8 987 |  19 964 |              2,22 |                    2,20
+   2 000 | 19 964 |  43 917 |              2,20 |                    2,18
+   4 000 | 43 917 |  95 822 |              2,18 |                    2,17
+   8 000 | 95 822 | 207 631 |              2,17 |                    2,15
+   Crecimiento cuasi-lineal: al duplicar n el costo crece un poco más del
+   doble (≈ 2,2), y ese exceso se reduce a medida que n crece.
+
+==============================================================================
+ CASO 7 - Bucles anidados: contar pares cuya suma es k (fuerza bruta)
+==============================================================================
+
+▶ Enunciado del problema
+   Dada una lista de n enteros y un valor k, contar cuántos pares (i, j) con i
+   < j cumplen lista[i] + lista[j] = k, probando todas las combinaciones.
+
+▶ Pseudocódigo
+   │ FUNCIÓN contar_pares(lista[0..n−1], k)
+   │     pares ← 0
+   │     PARA i ← 0 HASTA n − 1 HACER
+   │         PARA j ← i + 1 HASTA n − 1 HACER
+   │             SI lista[i] + lista[j] = k ENTONCES
+   │                 pares ← pares + 1
+   │     RETORNAR pares
+
+▶ Operación básica dominante y función de costo
+   Operación básica: la comparación lista[i] + lista[j] = k.
+   Para cada i el bucle interno se ejecuta n − 1 − i veces: T(n) = (n−1) +
+   (n−2) + … + 1 + 0 = n(n − 1)/2.
+
+▶ Reglas de simplificación (paso a paso)
+   Paso 1: Bucles anidados dependientes: T(n) = Σ_{i=0..n−1} (n − 1 − i).
+   Paso 2: Suma de Gauss: Σ_{m=0..n−1} m = n(n − 1)/2 = ½n² − ½n.
+   Paso 3: Descartar el término de menor orden (−½n): T(n) ≈ ½n².
+   Paso 4: Descartar la constante ½: T(n) ∈ Θ(n²).
+
+▶ Mejor, promedio y peor caso (medido con n = 300, k = 100)
+                                Datos | Pares encontrados | Comparaciones
+   -----------------------------------+-------------------+--------------
+          Ningún par suma k (todos 1) |                 0 |        44 850
+                     Aleatoria 1..100 |               416 |        44 850
+   Todos los pares suman k (todos 50) |            44 850 |        44 850
+   Las comparaciones son siempre n(n−1)/2 = 44 850: Mejor = Promedio = Peor =
+   Θ(n²). Lo único que cambia con los datos es la operación secundaria pares ←
+   pares + 1 (de 0 a n(n−1)/2), que no domina.
+
+▶ Cotas asintóticas O, Ω y Θ
+   Para n ≥ 2: ¼·n² ≤ n(n − 1)/2 ≤ ½·n², entonces c₁ = ¼, c₂ = ½, n₀ = 2.
+       n |      c₁·n² | T(n) medido |      c₂·n² | ¿cumple?
+   ------+------------+-------------+------------+---------
+       2 |       1,00 |           1 |       2,00 |       sí
+      10 |      25,00 |          45 |      50,00 |       sí
+     100 |   2 500,00 |       4 950 |   5 000,00 |       sí
+   1 000 | 250 000,00 |     499 500 | 500 000,00 |       sí
+   Verificación (c₁ = 0,25, c₂ = 0,50, n₀ = 2): c₁·n² ≤ T(n) ≤ c₂·n² se cumple
+   en todas las filas.
+   Conclusión: T(n) ∈ O(n²), Ω(n²) y Θ(n²).
+
+▶ ¿Cómo cambia el costo al duplicar n?
+     n |   T(n) |   T(2n) | T(2n)/T(n) medido | Teórico 2(2n−1)/(n−1)
+   ----+--------+---------+-------------------+----------------------
+   100 |  4 950 |  19 900 |              4,02 |                  4,02
+   200 | 19 900 |  79 800 |              4,01 |                  4,01
+   400 | 79 800 | 319 600 |              4,00 |                  4,00
+   Crecimiento cuadrático: al duplicar n el costo se multiplica por ≈ 4.
+
+==============================================================================
+ CASO 8 - Tres bucles anidados: multiplicación de matrices n × n
+==============================================================================
+
+▶ Enunciado del problema
+   Multiplicar dos matrices cuadradas A y B de tamaño n × n con el algoritmo
+   clásico: C[i][j] = Σ_k A[i][k]·B[k][j].
+
+▶ Pseudocódigo
+   │ FUNCIÓN multiplicar(A[n][n], B[n][n])
+   │     PARA i ← 1 HASTA n HACER
+   │         PARA j ← 1 HASTA n HACER
+   │             s ← 0
+   │             PARA k ← 1 HASTA n HACER
+   │                 s ← s + A[i][k] · B[k][j]
+   │             C[i][j] ← s
+   │     RETORNAR C
+
+▶ Operación básica dominante y función de costo
+   Operación básica: la multiplicación A[i][k] · B[k][j].
+   T(n) = Σ_{i=1..n} Σ_{j=1..n} Σ_{k=1..n} 1 = n · n · n = n³.
+
+▶ Reglas de simplificación (paso a paso)
+   Paso 1: Bucle interno (k): n multiplicaciones.
+   Paso 2: Regla del producto con el bucle j: n · n = n² multiplicaciones por
+           fila.
+   Paso 3: Regla del producto con el bucle i: n · n² = n³.
+   Paso 4: Las asignaciones s ← 0 y C[i][j] ← s cuestan 2n² (término de menor
+           orden): T(n) = n³ + 2n² → se descarta 2n² → T(n) ∈ Θ(n³).
+
+▶ Mejor, promedio y peor caso (medido con n = 20)
+          Matriz A | Multiplicaciones
+   ----------------+-----------------
+   Matriz de ceros |            8 000
+         Identidad |            8 000
+         Aleatoria |            8 000
+   Siempre n³ = 8 000: los tres bucles se recorren completos sin importar los
+   valores. Mejor = Promedio = Peor = Θ(n³).
+
+▶ Cotas asintóticas O, Ω y Θ
+   T(n) = n³ exactamente, entonces c₁ = c₂ = 1 y n₀ = 1:
+     n |        c₁·n³ | T(n) medido |        c₂·n³ | ¿cumple?
+   ----+--------------+-------------+--------------+---------
+     1 |         1,00 |           1 |         1,00 |       sí
+     5 |       125,00 |         125 |       125,00 |       sí
+    10 |     1 000,00 |       1 000 |     1 000,00 |       sí
+    50 |   125 000,00 |     125 000 |   125 000,00 |       sí
+   100 | 1 000 000,00 |   1 000 000 | 1 000 000,00 |       sí
+   Verificación (c₁ = 1, c₂ = 1, n₀ = 1): c₁·n³ ≤ T(n) ≤ c₂·n³ se cumple en
+   todas las filas.
+   Conclusión: T(n) ∈ O(n³), Ω(n³) y Θ(n³).
+
+▶ ¿Cómo cambia el costo al duplicar n?
+    n |   T(n) |   T(2n) | T(2n)/T(n) medido | Teórico 2³
+   ---+--------+---------+-------------------+-----------
+   10 |  1 000 |   8 000 |              8,00 |          8
+   20 |  8 000 |  64 000 |              8,00 |          8
+   40 | 64 000 | 512 000 |              8,00 |          8
+   Crecimiento cúbico: al duplicar n el costo se multiplica por 8.
+
+==============================================================================
+ CASO 9 - Algoritmo recursivo: Fibonacci ingenuo
+==============================================================================
+
+▶ Enunciado del problema
+   Calcular el n-ésimo número de Fibonacci con su definición recursiva: F(0) =
+   0, F(1) = 1 y F(n) = F(n − 1) + F(n − 2), sin guardar resultados
+   intermedios.
+
+▶ Pseudocódigo
+   │ FUNCIÓN fib(n)
+   │     SI n ≤ 1 ENTONCES RETORNAR n
+   │     RETORNAR fib(n − 1) + fib(n − 2)
+
+▶ Operación básica dominante y función de costo
+   Operación básica: cada llamada a la función.
+   Recurrencia: T(0) = T(1) = 1 y T(n) = T(n − 1) + T(n − 2) + 1.
+
+▶ Reglas de simplificación (paso a paso)
+   Paso 1: Cambio de variable U(n) = T(n) + 1: U(n) = U(n − 1) + U(n − 2), con
+           U(0) = U(1) = 2.
+   Paso 2: Es la recurrencia de Fibonacci multiplicada por 2: U(n) = 2·F(n +
+           1).
+   Paso 3: Solución exacta: T(n) = 2·F(n + 1) − 1.
+   Paso 4: Fórmula de Binet: F(n) ≈ φⁿ / √5 con φ = (1 + √5)/2 ≈ 1,618 → T(n)
+           ≈ (2φ/√5)·φⁿ − 1 ≈ 1,447·φⁿ − 1.
+   Paso 5: Descartar el término menor −1 y la constante 1,447: T(n) ∈ Θ(φⁿ).
+
+▶ Mejor, promedio y peor caso
+   El árbol de llamadas depende solo de n, no hay datos que lo poden: Mejor =
+   Promedio = Peor = 2·F(n + 1) − 1.
+    n | Llamadas medidas | 2·F(n+1) − 1
+   ---+------------------+-------------
+    5 |               15 |           15
+   10 |              177 |          177
+   15 |            1 973 |        1 973
+   20 |           21 891 |       21 891
+
+▶ Cotas asintóticas O, Ω y Θ
+   Para n ≥ 1: ½·φⁿ ≤ T(n) ≤ 2·φⁿ, entonces c₁ = ½, c₂ = 2, n₀ = 1:
+    n |     c₁·φⁿ | T(n) medido |      c₂·φⁿ | ¿cumple?
+   ---+-----------+-------------+------------+---------
+    1 |      0,81 |           1 |       3,24 |       sí
+    2 |      1,31 |           3 |       5,24 |       sí
+    5 |      5,55 |          15 |      22,18 |       sí
+   10 |     61,50 |         177 |     245,98 |       sí
+   15 |    682,00 |       1 973 |   2 728,00 |       sí
+   20 |  7 563,50 |      21 891 |  30 254,00 |       sí
+   25 | 83 880,50 |     242 785 | 335 522,00 |       sí
+   Verificación (c₁ = 0,50, c₂ = 2, n₀ = 1): c₁·φⁿ ≤ T(n) ≤ c₂·φⁿ se cumple en
+   todas las filas.
+   Cotas más gruesas que también son válidas: T(n) ≤ 2T(n − 1) + 1 → O(2ⁿ);
+   T(n) ≥ 2T(n − 2) → Ω(√2ⁿ) = Ω(1,414ⁿ). Para n ≥ 2: √2ⁿ ≤ T(n) ≤ 2ⁿ:
+    n |      √2ⁿ |    T(n) |         2ⁿ | ¿cumple?
+   ---+----------+---------+------------+---------
+    2 |     2,00 |       3 |          4 |       sí
+    5 |     5,66 |      15 |         32 |       sí
+   10 |    32,00 |     177 |      1 024 |       sí
+   15 |   181,02 |   1 973 |     32 768 |       sí
+   20 | 1 024,00 |  21 891 |  1 048 576 |       sí
+   25 | 5 792,62 | 242 785 | 33 554 432 |       sí
+   Conclusión: T(n) ∈ Θ(φⁿ), que está dentro de O(2ⁿ) y de Ω(√2ⁿ).
+
+▶ ¿Cómo cambia el costo al crecer n?
+    n |   T(n) | T(n+1) | T(n+1)/T(n)
+   ---+--------+--------+------------
+   10 |    177 |    287 |        1,62
+   12 |    465 |    753 |        1,62
+   14 |  1 219 |  1 973 |        1,62
+   16 |  3 193 |  5 167 |        1,62
+   18 |  8 361 | 13 529 |        1,62
+   20 | 21 891 | 35 421 |        1,62
+   Sumar solo 1 a n multiplica el costo por ≈ φ = 1,6180.
+    n | T(n) |   T(2n) | T(2n)/T(n) medido | Teórico ≈ φⁿ
+   ---+------+---------+-------------------+-------------
+    5 |   15 |     177 |             11,80 |        11,10
+   10 |  177 |  21 891 |            123,68 |       123,00
+   12 |  465 | 150 049 |            322,69 |       322,00
+   Duplicar n eleva el costo al cuadrado (×φⁿ). Para n = 50 serían 4,07·10^10
+   llamadas. Con programación dinámica se resolvería en Θ(n).
+
+==============================================================================
+ CASO 10 - Algoritmo recursivo: generar todas las permutaciones
+==============================================================================
+
+▶ Enunciado del problema
+   Generar todas las permutaciones de n elementos distintos: en cada nivel se
+   elige uno de los elementos restantes y se permuta recursivamente el resto;
+   cuando no quedan elementos se copia la permutación al resultado.
+
+▶ Pseudocódigo
+   │ PROCEDIMIENTO permutar(actual, restantes)
+   │     SI restantes está vacío ENTONCES
+   │         agregar copia de actual al resultado   // copia n elementos
+   │         RETORNAR
+   │     PARA cada x EN restantes HACER
+   │         actual.agregar(x)
+   │         permutar(actual, restantes sin x)
+   │         actual.quitar_último()
+
+▶ Operación básica dominante y función de costo
+   Operación básica: copiar un elemento a la permutación de salida.
+   Recurrencia del número de nodos: T(n) = n·T(n − 1) + c. El árbol tiene n!
+   hojas y cada hoja copia n elementos: T(n) = n·n! copias (más ≈ e·n! nodos
+   internos).
+
+▶ Reglas de simplificación (paso a paso)
+   Paso 1: Desarrollo de la recurrencia: n·(n−1)·(n−2)·…·1 = n! hojas.
+   Paso 2: Regla del producto: n! hojas × n copias por hoja = n·n!.
+   Paso 3: Regla de la suma con los nodos internos: n·n! + e·n! = n!·(n + e).
+   Paso 4: Descartar el término menor e·n!: T(n) ∈ Θ(n·n!).
+
+▶ Mejor, promedio y peor caso
+   Siempre se generan las n! permutaciones, sin importar el orden inicial:
+   Mejor = Promedio = Peor = n·n!.
+         Orden |          Datos (n = 6) | Permutaciones | Copias
+   ------------+------------------------+---------------+-------
+    Ascendente |     [1, 2, 3, 4, 5, 6] |           720 |  4 320
+   Descendente |     [6, 5, 4, 3, 2, 1] |           720 |  4 320
+     Aleatorio | [37, 3, 28, 31, 49, 1] |           720 |  4 320
+
+▶ Cotas asintóticas O, Ω y Θ
+   Contando copias: n·n! ≤ T(n) ≤ 2·n·n! para n ≥ 1, entonces c₁ = 1, c₂ = 2:
+   n |    c₁·n·n! | T(n) medido |    c₂·n·n! | ¿cumple?
+   --+------------+-------------+------------+---------
+   1 |       1,00 |           1 |       2,00 |       sí
+   2 |       4,00 |           4 |       8,00 |       sí
+   3 |      18,00 |          18 |      36,00 |       sí
+   4 |      96,00 |          96 |     192,00 |       sí
+   5 |     600,00 |         600 |   1 200,00 |       sí
+   6 |   4 320,00 |       4 320 |   8 640,00 |       sí
+   7 |  35 280,00 |      35 280 |  70 560,00 |       sí
+   8 | 322 560,00 |     322 560 | 645 120,00 |       sí
+   Verificación (c₁ = 1, c₂ = 2, n₀ = 1): c₁·n·n! ≤ T(n) ≤ c₂·n·n! se cumple
+   en todas las filas.
+   Conclusión: T(n) ∈ O(n·n!), Ω(n·n!) y Θ(n·n!). Crece más rápido que
+   cualquier exponencial cⁿ.
+
+▶ ¿Cómo cambia el costo al crecer n?
+   n |   T(n) |  T(n+1) | T(n+1)/T(n) | Teórico (n+1)²/n
+   --+--------+---------+-------------+-----------------
+   3 |     18 |      96 |        5,33 |             5,33
+   4 |     96 |     600 |        6,25 |             6,25
+   5 |    600 |   4 320 |        7,20 |             7,20
+   6 |  4 320 |  35 280 |        8,17 |             8,17
+   7 | 35 280 | 322 560 |        9,14 |             9,14
+   Sumar 1 a n multiplica el costo por ≈ n + 1, y duplicar n de 4 a 8 lo
+   multiplica por 3 360. Con n = 12 serían 5,75·10^9 copias.
+
+==============================================================================
+ ANÁLISIS DE RESULTADOS
+==============================================================================
+
+▶ Tabla resumen: mejor, promedio y peor caso
+   Caso |         Estructura |      Mejor |   Promedio |       Peor |        Cota
+   -----+--------------------+------------+------------+------------+------------
+      1 |         Secuencial |       Θ(1) |       Θ(1) |       Θ(1) |        Θ(1)
+      2 |        Condicional |       Θ(1) |       Θ(1) |       Θ(1) |        Θ(1)
+      3 |       Bucle simple |       Θ(n) |       Θ(n) |       Θ(n) |        Θ(n)
+      4 |    Bucle ÷2 (bits) |   Θ(log n) |   Θ(log n) |   Θ(log n) |    Θ(log n)
+      5 |   Función hasta √n |       Θ(1) |      O(√n) |      Θ(√n) | O(√n), Ω(1)
+      6 |  Bucle dependiente | Θ(n log n) | Θ(n log n) | Θ(n log n) |  Θ(n log n)
+      7 |  Anidado 2 niveles |      Θ(n²) |      Θ(n²) |      Θ(n²) |       Θ(n²)
+      8 |  Anidado 3 niveles |      Θ(n³) |      Θ(n³) |      Θ(n³) |       Θ(n³)
+      9 |     Rec. Fibonacci |      Θ(φⁿ) |      Θ(φⁿ) |      Θ(φⁿ) |       Θ(φⁿ)
+     10 | Rec. permutaciones |    Θ(n·n!) |    Θ(n·n!) |    Θ(n·n!) |     Θ(n·n!)
+
+▶ Tabla resumen: factor de crecimiento al duplicar n
+   Caso |       Orden |         n | T(2n)/T(n) medido |   Teórico
+   -----+-------------+-----------+-------------------+----------
+      1 |        Θ(1) |  lados ×2 |              1,00 |         1
+      2 |        Θ(1) |  por nota |              1,00 |         1
+      3 |        Θ(n) | 1000→2000 |              2,00 |         2
+      4 |    Θ(log n) | 10⁶→2·10⁶ |              1,05 |  → 1 (+1)
+      5 | O(√n), Ω(1) | 10⁶→2·10⁶ |              1,41 |        √2
+      6 |  Θ(n log n) | 1000→2000 |              2,22 |     ≈ 2,2
+      7 |       Θ(n²) |   200→400 |              4,01 |         4
+      8 |       Θ(n³) |     20→40 |              8,00 |         8
+      9 |       Θ(φⁿ) |     10→20 |            123,68 | φ¹⁰ ≈ 123
+     10 |     Θ(n·n!) |       4→8 |          3 360,00 |     3 360
+
+▶ Costo para n = 10, 100 y 1 000 (a 10⁸ operaciones por segundo)
+   (Para el caso 5 se usa el peor caso: n primo.)
+        Orden | Caso |     n = 10 |     n = 100 |    n = 1 000 | t (n = 1 000)
+   -----------+------+------------+-------------+--------------+--------------
+         Θ(1) |    1 |         10 |          10 |           10 |        < 1 ms
+     Θ(log n) |    4 |          4 |           7 |           10 |        < 1 ms
+        Θ(√n) |    5 |          2 |           5 |           16 |        < 1 ms
+         Θ(n) |    3 |         10 |         100 |        1 000 |        < 1 ms
+   Θ(n log n) |    6 |         29 |         580 |        8 987 |        < 1 ms
+        Θ(n²) |    7 |         45 |       4 950 |      499 500 |        5,0 ms
+        Θ(n³) |    8 |      1 000 |   1 000 000 |    1,00·10^9 |        10,0 s
+        Θ(φⁿ) |    9 |        177 |  1,15·10^21 |  1,41·10^209 |  ≈10^193 años
+      Θ(n·n!) |   10 | 36 288 000 | 9,33·10^159 | 4,02·10^2570 | ≈10^2555 años
+
+▶ Observaciones
+   1. El modelo matemático predice el conteo real: 50 de 50 verificaciones
+      dieron exactamente el valor de T(n) deducido (o quedaron dentro del
+      rango previsto, en el caso 2). Las cotas O, Ω y Θ con sus constantes c₁,
+      c₂ y n₀ se cumplieron en todas las filas medidas.
+
+   2. Al duplicar n, cada orden se comporta como dice la teoría: lineal ×2,00,
+      n·log n ×2,22, cuadrático ×4,01, cúbico ×8,00, √n ×1,41 y logarítmico
+      ×1,05 (solo una vuelta más). En los recursivos el salto es mucho mayor:
+      Fibonacci ×123,7 (de n = 10 a 20) y permutaciones ×3 360 (de n = 4 a 8).
+
+   3. Solo los casos 2 y 5 tienen mejor, promedio y peor caso distintos,
+      porque son los únicos con decisiones que cortan el trabajo antes. En el
+      caso 5, cerca de n = 10⁶ el mejor caso hace 1 módulo, el peor 500 y el
+      promedio medido 49,29: el promedio queda mucho más cerca del mejor que
+      del peor, porque casi todos los compuestos tienen un divisor pequeño.
+      Por eso el caso 5 no tiene una Θ única: se describe con O(√n) y Ω(1).
+
+   4. En el caso 7 la cantidad de pares encontrados va de 0 a n(n−1)/2 según
+      los datos, pero las comparaciones son siempre las mismas. Elegir bien la
+      operación básica importa: la que domina es la comparación, no el
+      incremento del contador.
+
+   5. En los polinomiales lo que decide es el exponente, no las constantes:
+      con n = 1 000 el caso cúbico ya necesita 10,0 s a 10⁸ op/s, mientras el
+      lineal tarda < 1 ms. El logarítmico pasa de 20 a 30 vueltas cuando n se
+      multiplica por 1 000.
+
+   6. Los recursivos exponenciales y factoriales solo son prácticos para n muy
+      pequeños: Fibonacci con n = 50 haría 4,07·10^10 llamadas (≈ 6,8 min a
+      10⁸ op/s) y las permutaciones de 1 000 elementos no terminarían nunca.
+      Para estos problemas hay que cambiar de estrategia (programación
+      dinámica para Fibonacci, o no generar todas las permutaciones).
+

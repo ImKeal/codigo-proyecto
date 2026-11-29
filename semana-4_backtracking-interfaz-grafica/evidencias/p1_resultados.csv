@@ -1,0 +1,7 @@
+tamano;tablero;pistas;intentos;retrocesos;tiempo_ms;valida
+9x9;Fácil;41;1420;135;0.84;True
+9x9;Medio;35;5204;554;3.18;True
+9x9;Difícil;30;37652;4157;22.80;True
+6x6;Fácil;18;196;22;0.14;True
+6x6;Medio;12;599;85;0.36;True
+6x6;Difícil;12;1477;232;0.94;True

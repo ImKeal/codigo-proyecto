@@ -1,0 +1,11 @@
+grafo;nodos;aristas;k;posible;intentos;asignaciones;retrocesos;tiempo_ms;cromatico;valido
+Mapa de Sudamérica (13 países);13;25;3;No;120;39;39;0.163;4;-
+Mapa de Sudamérica (13 países);13;25;4;Sí;29;13;0;0.020;4;True
+Grafo de Petersen;10;15;2;No;18;8;8;0.011;3;-
+Grafo de Petersen;10;15;3;Sí;20;10;0;0.013;3;True
+Rueda W5 (ciclo impar + centro);6;10;3;No;228;75;75;0.132;4;-
+Rueda W5 (ciclo impar + centro);6;10;4;Sí;13;6;0;0.008;4;True
+Ciclo C6 (par);6;6;1;No;2;1;1;0.002;2;-
+Ciclo C6 (par);6;6;2;Sí;9;6;0;0.006;2;True
+Completo K5;5;10;4;No;260;64;64;0.139;5;-
+Completo K5;5;10;5;Sí;15;5;0;0.009;5;True

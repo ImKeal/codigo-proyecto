@@ -1,0 +1,29 @@
+CASUÍSTICA 01 - Costo mínimo de desplazamiento
+  [OK   ] Datos del enunciado (0 -> 10): costo mínimo = S/ 85
+  [OK   ] La ruta reconstruida suma 10 posiciones y cuesta S/ 85
+  [OK   ] Fuerza bruta confirma S/ 85 y 4 rutas óptimas
+  [OK   ] 300 casos aleatorios coinciden con la fuerza bruta (300/300)
+  [OK   ] Destino impar solo con saltos pares: se informa que no hay ruta
+
+CASUÍSTICA 02 - Formas de llegar al nivel
+  [OK   ] Datos del enunciado (8 niveles, saltos 1-2-3): 81 formas
+  [OK   ] Resultados parciales f(0..8) correctos
+  [OK   ] La enumeración explícita también produce 81 secuencias
+  [OK   ] 200 casos aleatorios coinciden con la enumeración (200/200)
+
+CASUÍSTICA 03 - Selección de proyectos sin consecutivos
+  [OK   ] Datos del enunciado: beneficio máximo = S/ 22,000
+  [OK   ] Proyectos seleccionados: P1, P3, P5, P7
+  [OK   ] Ningún par de proyectos elegidos es consecutivo
+  [OK   ] Fuerza bruta (2^8 = 256 subconjuntos) confirma S/ 22,000
+  [OK   ] 300 casos aleatorios coinciden con la fuerza bruta (300/300)
+
+EFICIENCIA - llamadas de la recursión sin memoria vs. operaciones de la tabla DP
+  Caso 01  n = 10: recursión =        600 llamadas | DP =   27 comparaciones
+  Caso 01  n = 20: recursión =    266,079 llamadas | DP =   57 comparaciones
+  Caso 01  n = 25: recursión =  5,600,910 llamadas | DP =   72 comparaciones
+  Caso 02  n =  8: recursión =        177 llamadas | DP =   21 sumas
+  Caso 02  n = 20: recursión =    266,079 llamadas | DP =   57 sumas
+  Caso 02  n = 25: recursión =  5,600,910 llamadas | DP =   72 sumas
+
+RESULTADO: todas las verificaciones son correctas

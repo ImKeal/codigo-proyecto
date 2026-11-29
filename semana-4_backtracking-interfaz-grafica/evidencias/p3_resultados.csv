@@ -1,0 +1,5 @@
+laberinto;caminos;explorados;retrocesos;podas;mas_corto;mas_largo;tiempo_ms;todos_validos
+Ejemplo;72;3069;3068;8920;28;96;10.98;True
+Aleatorio semilla 2;44;1851;1850;5378;56;80;7.94;True
+Aleatorio semilla 3;80;9539;9538;28298;40;108;41.43;True
+Aleatorio semilla 4;88;5205;5204;15264;32;92;20.79;True
