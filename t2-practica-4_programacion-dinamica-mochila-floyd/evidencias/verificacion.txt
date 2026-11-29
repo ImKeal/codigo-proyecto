@@ -1,0 +1,1 @@
+Verificación correcta: 300 mochilas contra fuerza bruta y 200 grafos contra Bellman-Ford.

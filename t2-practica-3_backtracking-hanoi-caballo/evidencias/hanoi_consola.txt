@@ -1,0 +1,9 @@
+ n  movs  2^n-1   nodos  retroc.       ms  igual al recursivo
+ 1     1      1       3        1     0.01  True
+ 2     3      3       5        1     0.01  True
+ 3     7      7      30       22     0.03  True
+ 4    15     15      96       80     0.10  True
+ 5    31     31     878      846     1.12  True
+ 6    63     63    5747     5683     7.05  True
+ 7   127    127   43211    43083    56.55  True
+ 8   255    255  284429   284173   391.77  True

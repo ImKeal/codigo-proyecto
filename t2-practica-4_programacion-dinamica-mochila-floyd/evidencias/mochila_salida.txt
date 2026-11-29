@@ -1,0 +1,38 @@
+======================================================================
+Caso 1 - Equipo de un técnico de soporte (capacidad 8 kg)
+======================================================================
+  Laptop           peso =  3 kg   valor = S/ 40
+  Cámara           peso =  2 kg   valor = S/ 25
+  Manual técnico   peso =  4 kg   valor = S/ 30
+  Tablet           peso =  2 kg   valor = S/ 35
+  Linterna         peso =  1 kg   valor = S/ 10
+
+Tabla dp[i][w] (filas: objetos considerados, columnas: capacidad w)
+i  objeto               |    0    1    2    3    4    5    6    7    8
+----------------------------------------------------------------------
+0  (ninguno)            |    0    0    0    0    0    0    0    0    0
+1  Laptop (3kg)         |    0    0    0   40   40   40   40   40   40
+2  Cámara (2kg)         |    0    0   25   40   40   65   65   65   65
+3  Manual técnico (4kg) |    0    0   25   40   40   65   65   70   70
+4  Tablet (2kg)         |    0    0   35   40   60   75   75  100  100
+5  Linterna (1kg)       |    0   10   35   45   60   75   85  100  110
+
+Valor óptimo (DP): S/ 110  con peso 8 de 8 kg
+Objetos elegidos: Laptop, Cámara, Tablet, Linterna
+Fuerza bruta (2^5 = 32 subconjuntos): S/ 110
+Voraz por valor/peso: S/ 110
+Celdas calculadas: n x (W+1) = 45
+
+======================================================================
+Caso 2 - Ejemplo donde el método voraz falla (capacidad 50 kg)
+======================================================================
+  Equipo A         peso = 10 kg   valor = S/ 60
+  Equipo B         peso = 20 kg   valor = S/ 100
+  Equipo C         peso = 30 kg   valor = S/ 120
+
+Valor óptimo (DP): S/ 220  con peso 50 de 50 kg
+Objetos elegidos: Equipo B, Equipo C
+Fuerza bruta (2^3 = 8 subconjuntos): S/ 220
+Voraz por valor/peso: S/ 160
+Celdas calculadas: n x (W+1) = 153
+

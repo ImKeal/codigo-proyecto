@@ -1,0 +1,8 @@
+ N  inicio  Warnsd.  existe       nodos  retrocesos        ms
+ 4   (0,0)    False   False       2,223       2,222       1.6
+ 5   (0,0)    False    True       8,840       8,815       6.8
+ 5   (0,0)     True    True          25           0       0.1
+ 6   (0,0)    False    True     248,169     248,133     192.7
+ 6   (0,0)     True    True          36           0       0.1
+ 8   (0,0)     True    True          64           0       0.2
+ 8   (3,4)     True    True          64           0       0.2

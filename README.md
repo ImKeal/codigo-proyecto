@@ -4,8 +4,18 @@ Curso: **Análisis de Algoritmos y Estrategias de Programación** (Universidad P
 Docente: Herber Edinson de la Cruz Pampañaupa.
 Integrante: Kevin Alonso Arce Taboada (N00431048).
 
-Código fuente de las prácticas de campo de las semanas 2 a 6, consolidadas en la Evaluación T2.
-Cada carpeta contiene el código tal como se entregó en su semana.
+Código fuente de la Evaluación T2: las prácticas de campo de las semanas 2 a 6 (cada una tal como se
+entregó en su semana) y los programas nuevos de las prácticas 3 y 4 del T2.
+
+| Práctica del T2 | Carpeta |
+|---|---|
+| 1. Complejidad algorítmica | `semana-2_complejidad-busqueda-ordenamiento/parte1_complejidad` |
+| 2. Algoritmos de ordenamiento con menú | `semana-2_complejidad-busqueda-ordenamiento/parte3_ordenamiento` |
+| 3. Backtracking: Torres de Hanói y Salto del Caballo | [`t2-practica-3_backtracking-hanoi-caballo`](t2-practica-3_backtracking-hanoi-caballo) |
+| 4. Programación dinámica: Mochila y Floyd | [`t2-practica-4_programacion-dinamica-mochila-floyd`](t2-practica-4_programacion-dinamica-mochila-floyd) |
+| 5. Algoritmos probabilistas: detector de fraudes | `semana-6_algoritmos-probabilistas/codigo/detector_fraudes.py` |
+
+Prácticas de campo semanales:
 
 | Carpeta | Semana | Contenido |
 |---|---|---|

@@ -1,0 +1,114 @@
+================================================================
+Caso 1 - Red vial entre cinco ciudades del norte (km aproximados)
+================================================================
+
+D_0 (matriz de adyacencia)
+            Trujill Chiclay Cajamar Chimbot  Huaraz
+Trujillo          0     210     300     130       ∞
+Chiclayo        210       0     260       ∞       ∞
+Cajamarca       300     260       0       ∞       ∞
+Chimbote        130       ∞       ∞       0     185
+Huaraz            ∞       ∞       ∞     185       0
+
+D_1 (intermedio permitido: Trujillo)
+            Trujill Chiclay Cajamar Chimbot  Huaraz
+Trujillo          0     210     300     130       ∞
+Chiclayo        210       0     260     340       ∞
+Cajamarca       300     260       0     430       ∞
+Chimbote        130     340     430       0     185
+Huaraz            ∞       ∞       ∞     185       0
+
+D_2 (intermedio permitido: Chiclayo)
+            Trujill Chiclay Cajamar Chimbot  Huaraz
+Trujillo          0     210     300     130       ∞
+Chiclayo        210       0     260     340       ∞
+Cajamarca       300     260       0     430       ∞
+Chimbote        130     340     430       0     185
+Huaraz            ∞       ∞       ∞     185       0
+
+D_3 (intermedio permitido: Cajamarca)
+            Trujill Chiclay Cajamar Chimbot  Huaraz
+Trujillo          0     210     300     130       ∞
+Chiclayo        210       0     260     340       ∞
+Cajamarca       300     260       0     430       ∞
+Chimbote        130     340     430       0     185
+Huaraz            ∞       ∞       ∞     185       0
+
+D_4 (intermedio permitido: Chimbote)
+            Trujill Chiclay Cajamar Chimbot  Huaraz
+Trujillo          0     210     300     130     315
+Chiclayo        210       0     260     340     525
+Cajamarca       300     260       0     430     615
+Chimbote        130     340     430       0     185
+Huaraz          315     525     615     185       0
+
+D_5 (intermedio permitido: Huaraz)
+            Trujill Chiclay Cajamar Chimbot  Huaraz
+Trujillo          0     210     300     130     315
+Chiclayo        210       0     260     340     525
+Cajamarca       300     260       0     430     615
+Chimbote        130     340     430       0     185
+Huaraz          315     525     615     185       0
+
+¿Ciclo negativo?: no
+Camino mínimo Chiclayo -> Huaraz: Chiclayo -> Trujillo -> Chimbote -> Huaraz  (distancia 525)
+Camino mínimo Cajamarca -> Huaraz: Cajamarca -> Trujillo -> Chimbote -> Huaraz  (distancia 615)
+Camino mínimo Huaraz -> Chiclayo: Huaraz -> Chimbote -> Trujillo -> Chiclayo  (distancia 525)
+
+================================================================
+Caso 2 - Grafo dirigido con pesos negativos (sin ciclos negativos)
+================================================================
+
+D_0 (matriz de adyacencia)
+                  1       2       3       4       5
+1                 0       3       8       ∞      -4
+2                 ∞       0       ∞       1       7
+3                 ∞       4       0       ∞       ∞
+4                 2       ∞      -5       0       ∞
+5                 ∞       ∞       ∞       6       0
+
+D_1 (intermedio permitido: 1)
+                  1       2       3       4       5
+1                 0       3       8       ∞      -4
+2                 ∞       0       ∞       1       7
+3                 ∞       4       0       ∞       ∞
+4                 2       5      -5       0      -2
+5                 ∞       ∞       ∞       6       0
+
+D_2 (intermedio permitido: 2)
+                  1       2       3       4       5
+1                 0       3       8       4      -4
+2                 ∞       0       ∞       1       7
+3                 ∞       4       0       5      11
+4                 2       5      -5       0      -2
+5                 ∞       ∞       ∞       6       0
+
+D_3 (intermedio permitido: 3)
+                  1       2       3       4       5
+1                 0       3       8       4      -4
+2                 ∞       0       ∞       1       7
+3                 ∞       4       0       5      11
+4                 2      -1      -5       0      -2
+5                 ∞       ∞       ∞       6       0
+
+D_4 (intermedio permitido: 4)
+                  1       2       3       4       5
+1                 0       3      -1       4      -4
+2                 3       0      -4       1      -1
+3                 7       4       0       5       3
+4                 2      -1      -5       0      -2
+5                 8       5       1       6       0
+
+D_5 (intermedio permitido: 5)
+                  1       2       3       4       5
+1                 0       1      -3       2      -4
+2                 3       0      -4       1      -1
+3                 7       4       0       5       3
+4                 2      -1      -5       0      -2
+5                 8       5       1       6       0
+
+¿Ciclo negativo?: no
+Camino mínimo 1 -> 2: 1 -> 5 -> 4 -> 3 -> 2  (distancia 1)
+Camino mínimo 3 -> 5: 3 -> 2 -> 4 -> 1 -> 5  (distancia 3)
+Camino mínimo 5 -> 2: 5 -> 4 -> 3 -> 2  (distancia 5)
+

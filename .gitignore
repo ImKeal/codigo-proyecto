@@ -5,3 +5,4 @@ __pycache__/
 .ipynb_checkpoints/
 historial_fraudes.json
 reporte_ganadores.txt
+reporte_sospechosas.txt

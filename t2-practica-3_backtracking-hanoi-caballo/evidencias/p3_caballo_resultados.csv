@@ -1,0 +1,8 @@
+n,inicio,warnsdorff,encontrado,valido,nodos,retrocesos,tiempo_ms
+4,"(0,0)",False,False,False,2223,2222,1.39
+5,"(0,0)",False,True,True,8840,8815,5.83
+5,"(0,0)",True,True,True,25,0,0.05
+6,"(0,0)",False,True,True,248169,248133,175.95
+6,"(0,0)",True,True,True,36,0,0.08
+8,"(0,0)",True,True,True,64,0,0.17
+8,"(3,4)",True,True,True,64,0,0.17
